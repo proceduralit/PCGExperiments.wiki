@@ -1,1 +1,5 @@
-GPU Texture
+# GPU Texture
+
+![Material](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/GPUTexture/Smile.png)
+
+In this experiment, I explored the power of the GPU Texture node in PCG, using it to sample color data from a texture and drive the procedural spawning of various static meshes according to those sampled values.
