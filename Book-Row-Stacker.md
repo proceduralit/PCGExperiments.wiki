@@ -44,3 +44,14 @@ Procedurally generating a row of books in Unreal Engine using PCG is fairly stra
 
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/RSIFar.png)
 
+> > > GetRaySphereIntersection functions needs:
+> > > * SphereCenter : BookPivot - (BookXAxis * (BookBoundMaxX*LeanDirection))
+> > > * SphereRadius : BookBoundMaxZ
+
+> > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_RSISphere.png)
+
+> > > * RayOrigin : PreviousBookPivot + (Rotated(PreviousBookBoundMaxX * LeanDirection))
+> > > * RayDirection : Normalize(PreviousBookPivot + (Rotated(PreviousBookBoundMaxXZ * LeanDirection)) - RayOrigin )
+
+> > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_RSIRay.png)
+
