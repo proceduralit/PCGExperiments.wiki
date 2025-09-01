@@ -1,5 +1,3 @@
-# Book Row Stacker
-
 Procedurally generating a row of books in Unreal Engine using PCG is fairly straightforward, but handling gaps and calculating lean angles was a fun challenge.
 
 **Path: "/Game/BookRowStacker/L_BookRowStacker"**
