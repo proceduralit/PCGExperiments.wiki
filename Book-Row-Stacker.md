@@ -26,4 +26,7 @@ Procedurally generating a row of books in Unreal Engine using PCG is fairly stra
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_MoveBook.png)
 
 > > > ## BPCG_Bookshelf_CalcLean PCG Blueprint
-
+> > > Current book and the previous book are the inputs for this PCG blueprint. The process of calculating the lean angle is done in PointLoopBody -> CalculateContact function.
+> > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_CalculateContactFunction.png)
+> > > For finding the lean angle, first I needed to find the collision point of this book over the previous book after leaning. To find the point I used GetRaySphereIntersection function.
+> > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/RSIFar.png)
