@@ -6,27 +6,41 @@ Procedurally generating a row of books in Unreal Engine using PCG is fairly stra
 
 > ### Shape Grammar
 > I used Shape Grammar as I wanted to stack the row with random books with different thickness. So, I needed to generate the grammar rule procedurally based on the Books parameter.
+
 > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/GrammarAttributePoints.png)
 
 > > ### PCG_Bookshelf_GenerateGrammar Graph
 > > It's a loop through all the book static meshes in the Book parameter and in each loop add the loop index to the grammar rule.
+
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/GenerateGrammar.png)
+
 
 ## PCG_BookShelf_SplineProcess Graph
 > In this graph, the book points will be generated along the spline by the SubdivideSpline node then checking if the direction need to be reversed. 
+
 > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/SplineProcess_SubdivideSpline.png)
+
 > Then the random gap between books will be calculated based on the Distance_Max parameter and values lower than DistanceThreshold will be set to zero.
+
 > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/SplineProcess_GapSize.png)
 
 > > ## PCG_Bookshelf_CalcLean Graph
 > > This graph is a loop through all the points and for each point calculates the lean angle based on its gap distance.
 > > For each point except the first one, it first checks "IsOutOfRange" variable which defines if the book position is out of the length of the input spline or not. This variable is True if current book's thickness + Gap + previous boook position is greater than ShelfLength parameter. 
+
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_CheckOutOfRange.png)
+
 > > Then the current book will be moved based on its gap value and last book position and data will be send to BPCG_Bookshelf_CalcLean for calculating the laen angle
+
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_MoveBook.png)
+
 
 > > > ## BPCG_Bookshelf_CalcLean PCG Blueprint
 > > > Current book and the previous book are the inputs for this PCG blueprint. The process of calculating the lean angle is done in PointLoopBody -> CalculateContact function.
+
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_CalculateContactFunction.png)
+
 > > > For finding the lean angle, first I needed to find the collision point of this book over the previous book after leaning. To find the point I used GetRaySphereIntersection function.
+
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/RSIFar.png)
+
