@@ -2,6 +2,8 @@ Procedurally generating a row of books in Unreal Engine using PCG is fairly stra
 
 **Path: "/Game/BookRowStacker/L_BookRowStacker"**
 
+> ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/BookRowStacker.png)
+
 ##  PCG_BookShelf Graph 
 
 > ### Shape Grammar
