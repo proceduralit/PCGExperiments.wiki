@@ -55,3 +55,9 @@ Procedurally generating a row of books in Unreal Engine using PCG is fairly stra
 
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_RSIRay.png)
 
+> > > In the CalculateLeanAngle function, first we get the intersection result. Distance1 is the distance from the ray origin along RayDirection, so HitPoint = EdgeBtm + (EdgeDirection*Distance1).
+> > > As the SphereRadius and the distance from SphereCenter to the HitPoint are equal, we can calculate the angle between them with LawOfCosine.
+
+> > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_LawOfCosinesFormula.png)
+
+> > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_LawOfCosinesGraph.png)
