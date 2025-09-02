@@ -61,3 +61,19 @@ Procedurally generating a row of books in Unreal Engine using PCG is fairly stra
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_LawOfCosinesFormula.png)
 
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_LawOfCosinesGraph.png)
+
+> > > Then return the LeanAngle to PointLoopBody to be saved in point attributes. 
+
+> > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_SaveLeanAngleAttribute.png)
+
+> > > Rotation pivot of the book is the last thing that should be fixed before finishing the process. The pivot is in the middle of the book by default, but it doesn't work in this case as we need to have it on the left or right side of the book depend on the lean side.
+> > > The new position of the book after rotation is calculated ansd saved on the UpdatedP attribute.
+
+> > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_UpdatedPAttribute.png)
+
+> > Returning to the PCG_Bookshelf_CalcLean graph, the Rotation.Pitch of is updated by LeanAngle and Position is set to UpdatedP.
+
+> > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_SetPointAttributes.png)
+
+## Checking Book's Bottom Contact
+
