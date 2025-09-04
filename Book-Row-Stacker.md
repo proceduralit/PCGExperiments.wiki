@@ -79,3 +79,12 @@ Procedurally generating a row of books in Unreal Engine using PCG is fairly stra
 
 ## Checking Book's Bottom Contact
 
+In RaySphereIntersection, the current book height is the radius of the sphere by default, but in cases where the previous book has a high lean angle, the result is not correct, as there is an intersection at the bottom of the previous book. So, I added another step for finding this intersection.
+
+> > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/RSIShort.png)
+ 
+I added the "CheckBtmContact" parameter in the PCG graph parameter, which is off by default, and if you enable this, another RaySphereIntersection will be processed, but the radius of the sphere is the distance between the current book and the previous book. Then the result of this intersection will be compared with the intersection with the bigger sphere, and the lower value will be passed as the lean angle.
+
+> > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_CheckNearIntersection.png)
+
+> > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/ToggleFarNear.gif)
