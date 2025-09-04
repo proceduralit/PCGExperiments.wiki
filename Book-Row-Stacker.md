@@ -1,52 +1,52 @@
+![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/BookRowStacker.png)
+
 Procedurally generating a row of books in Unreal Engine using PCG is fairly straightforward, but handling gaps and calculating lean angles was a fun challenge.
 
 **Path: "/Game/BookRowStacker/L_BookRowStacker"**
 
-![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/BookRowStacker.png)
-
 ##  PCG_BookShelf Graph 
 
 > ### Shape Grammar
-> I used Shape Grammar as I wanted to stack the row with random books with different thickness. So, I needed to generate the grammar rule procedurally based on the Books parameter.
+> I used Shape Grammar because I wanted to stack rows with random books of different thicknesses. To achieve this, I needed to generate the grammar rule procedurally based on the books added in the graph's "Books" parameter.
 
 > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/GrammarAttributePoints.png)
 
 > > ### PCG_Bookshelf_GenerateGrammar Graph
-> > It's a loop through all the book static meshes in the Book parameter and in each loop add the loop index to the grammar rule.
+> > This graph loops through all the book static meshes in the *Book* parameter and, in each loop, adds the loop index to the grammar rule.
 
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/GenerateGrammar.png)
 
 
 ## PCG_BookShelf_SplineProcess Graph
-> In this graph, the book points will be generated along the spline by the SubdivideSpline node then checking if the direction need to be reversed. 
+> In this graph, book points are generated along the spline using the *SubdivideSpline* node, and then checked to see if their direction needs to be reversed.
 
 > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/SplineProcess_SubdivideSpline.png)
 
-> Then the random gap between books will be calculated based on the Distance_Max parameter and values lower than DistanceThreshold will be set to zero.
+> Next, random gaps between books are calculated based on the *Distance_Max* parameter. Values lower than *DistanceThreshold* are set to zero.
 
 > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/SplineProcess_GapSize.png)
 
 > > ## PCG_Bookshelf_CalcLean Graph
-> > This graph is a loop through all the points and for each point calculates the lean angle based on its gap distance.
-> > For each point except the first one, it first checks "IsOutOfRange" variable which defines if the book position is out of the length of the input spline or not. This variable is True if current book's thickness + Gap + previous boook position is greater than ShelfLength parameter. 
+> > This graph loops through all points and calculates the lean angle for each based on its gap distance.
+> > For each point (except the first), it first checks the **IsOutOfRange** variable, which determines whether the book’s position exceeds the length of the input spline. This is `True` if the current book’s thickness + gap + previous book position is greater than the *ShelfLength* parameter.
 
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_CheckOutOfRange.png)
 
-> > Then the current book will be moved based on its gap value and last book position and data will be send to BPCG_Bookshelf_CalcLean for calculating the laen angle
+> > The current book is then moved based on its gap value and the last book position. The data is sent to *BPCG_Bookshelf_CalcLean* for lean angle calculation.
 
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_MoveBook.png)
 
 
 > > > ## BPCG_Bookshelf_CalcLean PCG Blueprint
-> > > Current book and the previous book are the inputs for this PCG blueprint. The process of calculating the lean angle is done in PointLoopBody -> CalculateContact function.
+> > > This blueprint takes the current book and the previous book as inputs. The lean angle is calculated in the **PointLoopBody → CalculateContact** function.
 
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_CalculateContactFunction.png)
 
-> > > For finding the lean angle, first I needed to find the collision point of this book over the previous book after leaning. To find the point I used GetRaySphereIntersection function.
+> > > To find the lean angle, I first needed the collision point of the leaning book against the previous one. I used the *GetRaySphereIntersection* function to determine this point.
 
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/RSIFar.png)
 
-> > > GetRaySphereIntersection functions needs:
+> > > GetRaySphereIntersection requires:
 > > > * SphereCenter : BookPivot - (BookXAxis * (BookBoundMaxX*LeanDirection))
 > > > * SphereRadius : BookBoundMaxZ
 
@@ -57,34 +57,36 @@ Procedurally generating a row of books in Unreal Engine using PCG is fairly stra
 
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_RSIRay.png)
 
-> > > In the CalculateLeanAngle function, first we get the intersection result. Distance1 is the distance from the ray origin along RayDirection, so HitPoint = EdgeBtm + (EdgeDirection*Distance1).
-> > > As the SphereRadius and the distance from SphereCenter to the HitPoint are equal, we can calculate the angle between them with LawOfCosine.
+> > > In the **CalculateLeanAngle** function, we first get the intersection result. *Distance1* is the distance from the ray origin along *RayDirection*, so: HitPoint = EdgeBtm + (EdgeDirection*Distance1).
+> > > Since *SphereRadius* equals the distance from *SphereCenter* to the *HitPoint*, we can calculate the angle between them using the Law of Cosines.
 
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_LawOfCosinesFormula.png)
 
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_LawOfCosinesGraph.png)
 
-> > > Then return the LeanAngle to PointLoopBody to be saved in point attributes. 
+> > > The lean angle is then returned to **PointLoopBody** and saved as a point attribute.
 
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_SaveLeanAngleAttribute.png)
 
-> > > Rotation pivot of the book is the last thing that should be fixed before finishing the process. The pivot is in the middle of the book by default, but it doesn't work in this case as we need to have it on the left or right side of the book depend on the lean side.
-> > > The new position of the book after rotation is calculated ansd saved on the UpdatedP attribute.
+> > > Finally, the book’s rotation pivot must be corrected. By default, the pivot is at the book’s center-bottom, but here it needs to be on the left or right side depending on the lean direction. The new position after rotation is calculated and stored in the *UpdatedP* attribute.
 
 > > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_UpdatedPAttribute.png)
 
-> > Returning to the PCG_Bookshelf_CalcLean graph, the Rotation.Pitch of is updated by LeanAngle and Position is set to UpdatedP.
+> > Returning to the **PCG_Bookshelf_CalcLean** graph, *Rotation.Pitch* is updated using the *LeanAngle*, and *Position* is set to *UpdatedP*.
 
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_SetPointAttributes.png)
 
 ## Checking Book's Bottom Contact
 
-In RaySphereIntersection, the current book height is the radius of the sphere by default, but in cases where the previous book has a high lean angle, the result is not correct, as there is an intersection at the bottom of the previous book. So, I added another step for finding this intersection.
+In *RaySphereIntersection*, the book’s height is used as the sphere radius by default. However, if the previous book has a steep lean angle, this produces incorrect results because the bottom of the previous book may intersect first.  
+To fix this, I added another step to check for bottom contact.
 
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/RSIShort.png)
  
-I added the "CheckBtmContact" parameter in the PCG graph parameter, which is off by default, and if you enable this, another RaySphereIntersection will be processed, but the radius of the sphere is the distance between the current book and the previous book. Then the result of this intersection will be compared with the intersection with the bigger sphere, and the lower value will be passed as the lean angle.
+I introduced the **CheckBtmContact** parameter (disabled by default). When enabled, an additional *RaySphereIntersection* is processed with the sphere radius set to the distance between the current and previous books. The result is compared with the larger sphere intersection, and the lower value is used as the lean angle.
 
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/CalcLean_CheckNearIntersection.png)
 
 > > ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/BookRowStacker/ToggleFarNear.gif)
+
+### I hope you find this tool useful, whether to learn from, build upon, or use directly in your projects.
