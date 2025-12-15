@@ -6,7 +6,8 @@ Two GPU-driven PCG approaches for generating mandala patterns.
 Path: /Game/PCG_Mandala/L_PCGMandala.L_PCGMandala
 
 ## PCG Graphs Structure
-Parent graph: /Game/PCG_Mandala/PCG/PCG_Mandala_Parent.PCG_Mandala_Parent
+### Parent Graph
+Path: /Game/PCG_Mandala/PCG/PCG_Mandala_Parent.PCG_Mandala_Parent
 
 ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_Parent_Graph.png)
 
@@ -23,3 +24,12 @@ This graph is very simple, it has a loop subgraph that iterates over all the man
 Parameters for adding or removing layers or switching between methods are exposed, and you have access to them in the PCGI_Mandala graph instance.
 
 ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/PCGI_Mandala.png)
+
+### UV-Based Graph
+Path: /Game/PCG_Mandala/PCG/PCG_MandalaLayersLoop_UVBased.PCG_MandalaLayersLoop_UVBased
+
+![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_UVBased_Graph.png)
+
+In this graph, first the parameters of the layer is processed in PCG_Mandala_ExtractParameters subgraph to extract all the data needed for the GPU processor node.
+
+![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_ExtractParameters_Graph.png)
