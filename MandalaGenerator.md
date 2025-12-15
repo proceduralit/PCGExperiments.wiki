@@ -30,6 +30,18 @@ Path: /Game/PCG_Mandala/PCG/PCG_MandalaLayersLoop_UVBased.PCG_MandalaLayersLoop_
 
 ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_UVBased_Graph.png)
 
-In this graph, first the parameters of the layer is processed in PCG_Mandala_ExtractParameters subgraph to extract all the data needed for the GPU processor node.
+In this graph, the PCG_Mandala_ExtractParameters subgraph gets the parameters of the layer and extracts all the data needed for the GPU point processor node.
 
 ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_ExtractParameters_Graph.png)
+
+And a custom HLSL node generates all the points, I tried to comment the code to make it more clear.
+
+![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_UVBased_HLSL.png)
+
+### Point-Based Graph
+Path: /Game/PCG_Mandala/PCG/PCG_MandalaLayersLoop_PointBased.PCG_MandalaLayersLoop_PointBased
+
+In this approach, after extracting needed data, we have three steps for generating the pattern.
+1. A custom HLSL node that generates the target points, one point for each mandala element in the layer.
+2. This node generates points based on the texture of the layer in default UV space, and then the Copy Points node copies the generated points on each target point.
+3. And finally, the location and rotation of the points get updated based on the landscape data.
