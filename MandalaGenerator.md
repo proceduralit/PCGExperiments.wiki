@@ -1,4 +1,3 @@
-# Mandala Generator
 Two GPU-driven PCG approaches for generating mandala patterns.
 
 ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_Doc.png)
@@ -42,6 +41,9 @@ And a custom HLSL node generates all the points, I tried to comment the code to 
 Path: /Game/PCG_Mandala/PCG/PCG_MandalaLayersLoop_PointBased.PCG_MandalaLayersLoop_PointBased
 
 In this approach, after extracting needed data, we have three steps for generating the pattern.
+
+![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_PointBased_Graph.png)
+
 1. A custom HLSL node that generates the target points, one point for each mandala element in the layer.
 2. This node generates points based on the texture of the layer in default UV space, and then the Copy Points node copies the generated points on each target point.
 3. And finally, the location and rotation of the points get updated based on the landscape data.
