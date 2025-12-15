@@ -20,3 +20,6 @@ This graph is very simple, it has a loop subgraph that iterates over all the man
 
 ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_PointBased.png)
 
+Parameters for adding or removing layers or switching between methods are exposed, and you have access to them in the PCGI_Mandala graph instance.
+
+![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/PCGI_Mandala.png)
