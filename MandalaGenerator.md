@@ -45,3 +45,5 @@ In this approach, after extracting needed data, we have three steps for generati
 1. A custom HLSL node that generates the target points, one point for each mandala element in the layer.
 2. This node generates points based on the texture of the layer in default UV space, and then the Copy Points node copies the generated points on each target point.
 3. And finally, the location and rotation of the points get updated based on the landscape data.
+
+I hope you find this tool useful, whether to learn from, build upon, or use directly in your projects.
