@@ -66,6 +66,17 @@ Each layer of the mandala pattern is controlled by a data asset, and you can add
 * * Threshold: Values less than this value will be ignored, and no point will be generated.
 * * StaticMesh: Different meshes can be assigned for each channel.
 * * Offset, Scale, and Twist Range: Randomization range for position, rotation, and scale. 
- 
+
+UV-Based Parameters
+
+* Number of Points: Number of PCG points for the entire layer.
+* Shrink U: Makes a gap between each element, it should be less than 0.5.
+* Ring Start End: Defines the start and end of the layer ring.
+
+Point-Based Parameters
+
+* Number Of Points Per Element: Number of PCG points per element, the number of points in the layer would be this number multiplied by the number of elements.
+* Element Rotate and Scale: Scale and rotate the element.
+* Normalized Distance: The normalized radius of the ring based on the bounds of the PCG actor.
 
 I hope you find this tool useful, whether as a learning resource, a foundation to build upon, or something you can directly integrate into your own projects.
