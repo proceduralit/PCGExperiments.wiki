@@ -48,4 +48,24 @@ In the Point-Based approach, after extracting the required layer data, the patte
 2. Points are generated based on the layer’s texture in default UV space, and the Copy Points node replicates the source pattern onto each target point.
 3. Finally, point locations and rotations are adjusted using landscape data to properly align the result with the environment.
 
+## Layers Data Asset
+Each layer of the mandala pattern is controlled by a data asset, and you can add as many of these data assets to PCGI_Mandala graph instance.
+
+![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_DataAsset.png)
+
+### Parameters
+* Texture: an image that defines the element shape. The image can be layered in RGBA channels so each layer can have different settings that are accessible in the Texture Channel section.
+* Invert U & V: Flip the image in the U and V directions.
+* Number of Elements: The number of repeats of the element in a circle shape.
+* Layer Rotation: Rotates the layer.
+* Texture Channels: Settings for each RGBA channel in the image.
+
+![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_DA_TextureChannels.png)
+
+* * RGBA Toggles: Enable/disable checking the channel in the image.
+* * Threshold: Values less than this value will be ignored, and no point will be generated.
+* * StaticMesh: Different meshes can be assigned for each channel.
+* * Offset, Scale, and Twist Range: Randomization range for position, rotation, and scale. 
+ 
+
 I hope you find this tool useful, whether as a learning resource, a foundation to build upon, or something you can directly integrate into your own projects.
