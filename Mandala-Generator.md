@@ -49,34 +49,34 @@ In the Point-Based approach, after extracting the required layer data, the patte
 3. Finally, point locations and rotations are adjusted using landscape data to properly align the result with the environment.
 
 ## Layers Data Asset
-Each layer of the mandala pattern is controlled by a data asset, and you can add as many of these data assets to PCGI_Mandala graph instance.
+Each mandala layer is driven by a dedicated data asset. You can add as many layer data assets as needed to the PCGI_Mandala graph instance, allowing you to build complex, multi-layered mandala patterns.
 
 ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_DataAsset.png)
 
 ### Parameters
-* Texture: an image that defines the element shape. The image can be layered in RGBA channels so each layer can have different settings that are accessible in the Texture Channel section.
+* Texture: The image that defines the element shape. Textures can be packed into RGBA channels, allowing each channel to be treated as a separate pattern with its own settings (configured in the Texture Channels section).
 * Invert U & V: Flip the image in the U and V directions.
-* Number of Elements: The number of repeats of the element in a circle shape.
-* Layer Rotation: Rotates the layer.
-* Texture Channels: Settings for each RGBA channel in the image.
+* Number of Elements: Defines how many times the element is repeated around the circle.
+* Layer Rotation: Applies a rotation offset to the entire layer.
+* Texture Channels: Per-channel settings for the RGBA channels of the texture.
 
 ![](https://raw.githubusercontent.com/proceduralit/PCGExperiments/main/Wiki/Mandala/Mandala_DA_TextureChannels.png)
 
-* * RGBA Toggles: Enable/disable checking the channel in the image.
-* * Threshold: Values less than this value will be ignored, and no point will be generated.
-* * StaticMesh: Different meshes can be assigned for each channel.
-* * Offset, Scale, and Twist Range: Randomization range for position, rotation, and scale. 
+* * RGBA Toggles: Enable or disable sampling for each channel.
+* * Threshold: Pixel values below this threshold are ignored, and no points will be generated.
+* * Static Mesh: Assign a different static mesh per channel.
+* * Offset, Scale, and Twist Range: Randomization ranges applied to position, rotation, and scale for added variation. 
 
 UV-Based Parameters
 
-* Number of Points: Number of PCG points for the entire layer.
-* Shrink U: Makes a gap between each element, it should be less than 0.5.
-* Ring Start End: Defines the start and end of the layer ring.
+* Number of Points: Total number of PCG points generated for the entire layer.
+* Shrink U: Creates spacing between elements along the angular direction. (Should be less than 0.5.)
+* Ring Start End: Defines the inner and outer radius of the layer ring.
 
 Point-Based Parameters
 
-* Number Of Points Per Element: Number of PCG points per element, the number of points in the layer would be this number multiplied by the number of elements.
-* Element Rotate and Scale: Scale and rotate the element.
-* Normalized Distance: The normalized radius of the ring based on the bounds of the PCG actor.
+* Number Of Points Per Element: Number of PCG points generated per element. The total point count for the layer is this value multiplied by the number of elements.
+* Element Rotate and Scale: Applies rotation and scaling to the element pattern.
+* Normalized Distance: The normalized radius of the ring, based on the bounds of the PCG actor.
 
 I hope you find this tool useful, whether as a learning resource, a foundation to build upon, or something you can directly integrate into your own projects.
